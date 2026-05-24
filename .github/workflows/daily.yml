@@ -1,0 +1,17 @@
+name: daily-message
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord message
+        run: |
+          curl -H "Content-Type: application/json" \
+          -X POST \
+          -d '{"content":"1日1回の自動メッセージ"}' \
+          ${{ secrets.DISCORD_WEBHOOK }}
